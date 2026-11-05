@@ -208,7 +208,7 @@ export default function Socials() {
                   >
                     <Link
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       href={item.url}
                       onMouseEnter={(e) =>
                         handleEnter(item.name, item.iconKey, e)
@@ -257,7 +257,7 @@ export default function Socials() {
                             <Link
                               href={item.url}
                               target="_blank"
-                              rel="noreferrer"
+                              rel="noopener noreferrer"
                               className="flex items-center gap-2"
                             >
                               <Icon className="h-4 w-4 text-muted-foreground" />
@@ -285,7 +285,7 @@ export default function Socials() {
                   >
                     <Link
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       href={item.url}
                       onMouseEnter={(e) =>
                         handleEnter(item.name, item.iconKey, e)
@@ -334,7 +334,7 @@ export default function Socials() {
                             <Link
                               href={item.url}
                               target="_blank"
-                              rel="noreferrer"
+                              rel="noopener noreferrer"
                               className="flex items-center gap-2"
                             >
                               <Icon className="h-4 w-4 text-muted-foreground" />

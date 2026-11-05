@@ -34,16 +34,14 @@ const structuredData = {
 
       url: siteConfig.creator.url,
 
-      jobTitle: "Full Stack Developer",
+      jobTitle: "Software Engineer",
 
       description:
-        "Ramesh Kumar is a Full Stack Developer specializing in Next.js, React, Node.js, TypeScript, and modern web applications.",
+        "Ramesh Kumar is a Software Engineer specializing in Next.js, React, Node.js, TypeScript, and modern web applications.",
 
       sameAs: [
         siteConfig.socials.github,
-        siteConfig.socials.x,
         siteConfig.socials.linkedin,
-        siteConfig.socials.buymeacoffee,
       ],
     },
 
@@ -134,7 +132,7 @@ export const metadata: Metadata = {
         url: siteConfig.og,
         width: 1200,
         height: 630,
-        alt: "Ramesh Kumar - Full Stack Developer",
+        alt: "Ramesh Kumar - Software Engineer",
       },
     ],
   },

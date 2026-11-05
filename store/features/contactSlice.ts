@@ -13,7 +13,7 @@ const initialState: ContactData = {
     },
     Linkedin: {
       name: "Linkedin",
-      url: "https://www.linkedin.com/in/rameshdotin/",
+      url: "https://www.linkedin.com/in/rameshdotin",
       icon: "linkedin",
       navbar: true,
     },
