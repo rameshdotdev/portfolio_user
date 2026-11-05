@@ -39,7 +39,7 @@ export const siteConfig: SiteConfig = {
   socials: {
     github: "https://github.com/rameshdotdev",
     x: "https://x.com/rameshdotin",
-    linkedin: "https://www.linkedin.com/in/rameshdotin/",
+    linkedin: "https://www.linkedin.com/in/rameshdotin",
     buymeacoffee: "https://www.buymeacoffee.com/rameshdotin",
   },
 };
