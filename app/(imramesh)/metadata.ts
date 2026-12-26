@@ -2,20 +2,20 @@ import type { Metadata } from "next";
 import { siteConfig } from "@/app/config/site.config";
 
 export const metadata: Metadata = {
-  title: "Software Engineer Portfolio | Ramesh Kumar",
+  title: "Ramesh Kumar | Software Engineer & Full Stack Developer",
 
   description:
-    "Discover the portfolio of Ramesh Kumar, a Software Engineer specializing in Next.js, React, Node.js, and modern web applications.",
+    "Ramesh Kumar is a software engineer and full stack developer from Bihar, India. Explore his portfolio, software development projects, technical skills, experience and education.",
 
   alternates: {
     canonical: "/",
   },
 
   openGraph: {
-    title: "Software Engineer Portfolio | Ramesh Kumar",
+    title: "Ramesh Kumar | Software Engineer & Full Stack Developer",
 
     description:
-      "Discover the portfolio of Ramesh Kumar, a Software Engineer specializing in Next.js, React, Node.js, and modern web applications.",
+      "Ramesh Kumar is a software engineer and full stack developer from Bihar, India. Explore his portfolio, software development projects, technical skills, experience and education.",
 
     url: siteConfig.origin,
     siteName: siteConfig.name,
@@ -33,12 +33,9 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-
-    title: "Software Engineer Portfolio | Ramesh Kumar",
-
+    title: "Ramesh Kumar | Software Engineer & Full Stack Developer",
     description:
-      "Discover the portfolio of Ramesh Kumar, a Software Engineer specializing in Next.js, React, Node.js, and modern web applications.",
-
+      "Ramesh Kumar is a software engineer and full stack developer from Bihar, India. Explore his portfolio, software development projects, technical skills, experience and education.",
     images: [siteConfig.og],
   },
 };

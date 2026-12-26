@@ -21,6 +21,7 @@ const geistMono = Geist_Mono({
 const personId = `${siteConfig.origin}/#person`;
 const websiteId = `${siteConfig.origin}/#website`;
 const webpageId = `${siteConfig.origin}/#webpage`;
+const profilePageId = `${siteConfig.origin}/#profilepage`;
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -37,7 +38,45 @@ const structuredData = {
       jobTitle: "Software Engineer",
 
       description:
-        "Ramesh Kumar is a Software Engineer specializing in Next.js, React, Node.js, TypeScript, and modern web applications.",
+        "Ramesh Kumar is a software engineer and full stack developer from Bihar, India, specializing in Next.js, React, Node.js, TypeScript, and modern web applications.",
+
+      image: {
+        "@type": "ImageObject",
+        "@id": `${siteConfig.origin}/#profileimage`,
+        url: `${siteConfig.origin}/avatar.png`,
+        width: 110,
+        height: 110,
+        caption: "Ramesh Kumar profile photo",
+      },
+
+      address: {
+        "@type": "PostalAddress",
+        addressRegion: "Bihar",
+        addressCountry: "IN",
+      },
+
+      knowsAbout: [
+        "Next.js",
+        "React",
+        "Node.js",
+        "TypeScript",
+        "JavaScript",
+        "Full Stack Development",
+        "MERN Stack",
+      ],
+
+      alumniOf: [
+        {
+          "@type": "CollegeOrUniversity",
+          name: "Lovely Professional University",
+          url: "https://www.lpu.in/",
+        },
+        {
+          "@type": "CollegeOrUniversity",
+          name: "B. R. Ambedkar Bihar University",
+          url: "https://brabu.ac.in/",
+        },
+      ],
 
       sameAs: [
         siteConfig.socials.github,
@@ -80,6 +119,23 @@ const structuredData = {
 
       mainEntity: {
         "@id": personId,
+      },
+    },
+
+    {
+      "@type": "ProfilePage",
+      "@id": profilePageId,
+      url: siteConfig.origin,
+      name: "Ramesh Kumar - Software Engineer Portfolio",
+      description: siteConfig.description,
+      isPartOf: {
+        "@id": websiteId,
+      },
+      mainEntity: {
+        "@id": personId,
+      },
+      primaryImageOfPage: {
+        "@id": `${siteConfig.origin}/#profileimage`,
       },
     },
   ],
@@ -160,7 +216,10 @@ export const metadata: Metadata = {
   },
 
   verification: {
-    google: "t9Ra_CsuIKh8lUFVjsatkOcdPkU2oR08-smkWqUUMSA",
+    google:
+      process.env.GOOGLE_SITE_VERIFICATION ||
+      process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||
+      "t9Ra_CsuIKh8lUFVjsatkOcdPkU2oR08-smkWqUUMSA",
   },
 };
 
