@@ -38,6 +38,7 @@ export default function Profile() {
   const user = useAppSelector(getActiveCharacter);
   const contact = useAppSelector(getContactData);
   const counts = useAppSelector(getVisitorCounts);
+  const pageviews = Number.isFinite(counts?.pageviews) ? counts.pageviews : 0;
   const [previewOpen, setPreviewOpen] = useState(false);
   const { data } = useFetch<Hero>("/hero", {
     revalidate: 120,
@@ -67,13 +68,22 @@ export default function Profile() {
 
   useEffect(() => {
     counterRef.current?.startAnimation();
-  }, [counts?.pageviews]);
+  }, [pageviews]);
   useEffect(() => {
     if (data) {
       dispatch(setHeroData(data));
     }
     if (visitorData) {
-      dispatch(setVisitorCounts(visitorData));
+      if (
+        Number.isFinite(visitorData.visitors) &&
+        Number.isFinite(visitorData.pageviews)
+      ) {
+        dispatch(setVisitorCounts(visitorData));
+      } else {
+        console.error(
+          "Invalid visitor count response: expected numeric visitors and pageviews.",
+        );
+      }
     }
   }, [data, visitorData, dispatch]);
 
@@ -198,7 +208,7 @@ export default function Profile() {
           {/* ✅ No extra wrapper span needed */}
           <SlotCounter
             ref={counterRef}
-            value={counts.pageviews}
+            value={pageviews}
             duration={0.8}
             charClassName="text-xs sm:text-sm"
           />
