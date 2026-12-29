@@ -33,7 +33,7 @@ export function ThemeToggle({ className }: { className?: string }) {
   }, [resolvedTheme, dispatch]);
 
   if (!mounted) {
-    return <Button variant="ghost" size="icon" disabled />;
+    return <Button variant="ghost" size="icon" className={className} disabled />;
   }
 
   const toggleTheme = () => {

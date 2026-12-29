@@ -1,6 +1,13 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { Mail } from "lucide-react";
+import Link from "next/link";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  CalendarDays,
+  Mail,
+} from "lucide-react";
 import HorizontalDashedBorder from "@/components/horizontal-dashed-border";
 import ProjectActionsBtn from "../../components/action-btn-project";
 import { StatusDot } from "../../components/status-dot";
@@ -11,9 +18,19 @@ import VerticalDashedBorderLayout from "@/components/vertical-dashed-border-layo
 import Title from "../../components/title";
 import { ProjectChat } from "@/components/project-card/components";
 
-export default async function Page({ params }: { params: Promise<{ id: string }> }) {
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
   const { id } = await params;
-  const project = projects.find(item => item._id === id);
+  const ordered = [...projects].sort(
+    (a, b) => Number(b.isPinned) - Number(a.isPinned),
+  );
+  const index = ordered.findIndex((item) => item._id === id);
+  const project = ordered[index];
+  const previous = ordered[index - 1];
+  const next = ordered[index + 1];
   if (!project) return notFound();
 
   return (
@@ -63,6 +80,21 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
               <StatusDot status={project.status} hotspot />
             </div>
 
+            {project.createdAt && (
+              <p className="mb-2 flex items-center gap-1.5 text-sm text-muted-foreground">
+                <CalendarDays className="size-4" aria-hidden />
+                Added to portfolio
+                <time dateTime={project.createdAt}>
+                  {new Date(project.createdAt).toLocaleDateString("en-GB", {
+                    day: "numeric",
+                    month: "short",
+                    year: "numeric",
+                    timeZone: "Asia/Kolkata",
+                  })}
+                </time>
+              </p>
+            )}
+
             <div className="text-base text-foreground [&>p]:mb-3 [&>p:last-child]:mb-0">
               {project.description?.map((p, idx) => (
                 <p key={idx}>{p}</p>
@@ -100,6 +132,43 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
             excerpt={project.description?.join(" ") ?? ""}
             github={project.links.github ?? ""}
           />
+          <HorizontalDashedBorder />
+          <nav
+            aria-label="Project navigation"
+            className="flex w-full items-center justify-between gap-4"
+          >
+            <div>
+              {previous && (
+                <Link
+                  href={`/projects/${previous._id}`}
+                  rel="prev"
+                  className="block p-4 transition-colors hover:bg-muted/50"
+                >
+                  <span className="flex items-center gap-1 text-xs text-muted-foreground">
+                    <ArrowLeft className="size-4" /> Previous
+                  </span>
+                  <span className="mt-1 block text-sm font-medium">
+                    {previous.title}
+                  </span>
+                </Link>
+              )}
+            </div>
+
+            {next && (
+              <Link
+                href={`/projects/${next._id}`}
+                rel="next"
+                className="p-4 text-right transition-colors hover:bg-muted/50"
+              >
+                <span className="flex items-center justify-end gap-1 text-xs text-muted-foreground">
+                  Next <ArrowRight className="size-4" />
+                </span>
+                <span className="mt-1 block text-sm font-medium">
+                  {next.title}
+                </span>
+              </Link>
+            )}
+          </nav>
         </div>
       </VerticalDashedBorderLayout>
     </>

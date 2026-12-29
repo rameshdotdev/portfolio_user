@@ -9,7 +9,7 @@ import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { useSoundSettings } from "@/providers/sound-provider";
 import { useReceipt } from "./receipt-machine";
 
-const button = "grid size-9 shrink-0 cursor-pointer place-items-center rounded-md border border-transparent text-muted-foreground transition-colors hover:border-border hover:bg-muted/60 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-[19px]";
+const button = "grid size-11 sm:size-[30px] shrink-0 cursor-pointer place-items-center rounded-md border border-transparent text-muted-foreground transition-colors hover:border-border hover:bg-muted/60 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-[19px]";
 
 export function SoundButton({ className = "" }: { className?: string }) {
   const { enabled, setEnabled } = useSoundSettings();
@@ -47,11 +47,11 @@ export default function PortfolioTools({ inline = false }: { inline?: boolean })
   }, [isOpen, active]);
 
   return (
-    <div hidden={active} className={`flex items-center sm:gap-0.5 ${inline ? "shrink-0" : "-mr-1 sm:-mr-2"}`}>
+    <div hidden={active} className={`flex items-center sm:gap-0 ${inline ? "shrink-0" : "col-start-2 col-span-2 row-start-1 justify-self-end sm:-mr-2 gap-4 max-sm:[&_button]:relative max-sm:[&_button]:size-4 max-sm:[&_button]:border-0 max-sm:[&_button]:bg-transparent! max-sm:[&_button]:p-0 max-sm:[&_button]:after:absolute max-sm:[&_button]:after:-inset-2 max-sm:[&_svg]:size-4!"}`}>
       <button className={button} aria-label="Search portfolio" aria-keyshortcuts="Control+k Meta+k"
         title="Search (Ctrl / ⌘ K)" onClick={open}><Search /></button>
-      <SoundButton className={inline ? "" : "max-sm:hidden"} />
-      <div ref={theme}><ThemeToggle className={button} /></div>
+      <SoundButton />
+      <div ref={theme} className={inline ? "sm:flex" : "flex"}><ThemeToggle className={button} /></div>
       <button className={button + " max-sm:hidden"} aria-label="Open receipt machine" title="Receipt machine"
         onClick={start}><LiaReceiptSolid /></button>
       <Dialog open={isOpen} onOpenChange={setOpen}>

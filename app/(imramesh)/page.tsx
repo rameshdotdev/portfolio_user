@@ -77,7 +77,7 @@ export default function Page() {
   return (
     <>
       <section id="hero" className="flow-root">
-        <VerticalDashedBorderLayout>
+        <VerticalDashedBorderLayout className="max-sm:p-3">
           <Profile />
         </VerticalDashedBorderLayout>
       </section>

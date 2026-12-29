@@ -6,7 +6,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { WifiOff } from "lucide-react";
+import { Activity } from "lucide-react";
 import { DiVisualstudio } from "react-icons/di";
 import { useSound } from "@/hooks/use-sound";
 import {
@@ -35,15 +35,16 @@ export default function OfflineStatusTooltip() {
       dispatch(setYesterdayWorks(incomingData));
     }
   }, [incomingData, dispatch]);
+  const online = incomingData?.isOnline;
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <div
+        <button type="button" aria-label="Editor activity" onClick={event => event.stopPropagation()}
           onMouseEnter={() => play("hover")}
-          className="hidden md:flex absolute -bottom-2 -right-2 w-6 h-6 bg-background border-2 border-border rounded-full items-center justify-center shadow-lg group-hover:scale-110 [@media(hover:hover)_and_(pointer:fine)]:transition-transform [@media(hover:hover)_and_(pointer:fine)]:duration-200 [@media(hover:hover)_and_(pointer:fine)]:ease-[ease] [@media(hover:hover)_and_(pointer:fine)]:will-change-transform"
+          className="flex absolute -bottom-2 -right-2 w-6 h-6 bg-background border-2 border-border rounded-full items-center justify-center shadow-lg group-hover:scale-110 [@media(hover:hover)_and_(pointer:fine)]:transition-transform [@media(hover:hover)_and_(pointer:fine)]:duration-200 [@media(hover:hover)_and_(pointer:fine)]:ease-[ease] [@media(hover:hover)_and_(pointer:fine)]:will-change-transform"
         >
-          <div className="w-2 h-2 bg-muted-foreground rounded-full" />
-        </div>
+          <div className={online ? "size-2.5 rounded-full bg-emerald-500" : "size-2 rounded-full bg-muted-foreground"} />
+        </button>
       </TooltipTrigger>
 
       <TooltipContent
@@ -54,12 +55,12 @@ export default function OfflineStatusTooltip() {
       >
         <div className="flex flex-col gap-2">
           <div className="text-sm font-medium text-foreground truncate flex items-center gap-2">
-            <WifiOff className="h-4 w-4 text-muted-foreground" />
-            <span>Offline in code editor</span>
+            <Activity className="h-4 w-4 text-muted-foreground" />
+            <span>{online == null ? "Editor activity" : online ? "Online in code editor" : "Offline in code editor"}</span>
           </div>
 
           <p className="text-sm text-foreground">
-            Yesterday worked <b>{yesterdayText}</b>
+            {data.date ? <>Yesterday <b>{yesterdayText}</b></> : "Activity unavailable"}
           </p>
 
           {editors.length > 0 && (

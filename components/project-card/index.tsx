@@ -35,14 +35,14 @@ export function ProjectCard({
   const bgImage = bgImages[index % bgImages.length];
   const isCompact = variant === "compact";
   return (
-    <div className={cn("relative z-10", !isCompact && "p-6")}>
+    <div className={cn("relative z-10", !isCompact && "p-4 sm:p-6")}>
       <BlurFade delay={blurDelay * (index + 1)}>
         <Link
           href={href ?? `/projects/${project._id}`}
           className="group flex w-full cursor-pointer flex-col gap-2"
         >
           {/* Card */}
-          <div className="rounded-[12px] border border-border p-[4px]">
+          <div className="rounded-[12px] border border-border p-[4px] transition duration-300 group-hover:border-foreground/25 group-hover:shadow-md motion-safe:group-hover:-translate-y-1 group-focus-visible:border-foreground/50">
             <div
               className={cn(
                 "relative w-full overflow-hidden rounded-[8px] border border-border bg-muted/40 select-none",

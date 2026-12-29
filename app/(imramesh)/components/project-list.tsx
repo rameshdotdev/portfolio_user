@@ -56,13 +56,13 @@ export default function ProjectsGridList() {
         const showMobileSeparator = idx <= 2;
         return (
           <div key={project._id}>
-            <div className="relative z-10 p-6">
+            <div className="relative z-10 p-4 sm:p-6">
               <BlurFade delay={BLUR_FADE_DELAY * (idx + 1)}>
                 <Link
                   href={`/projects/${project._id}`}
                   className="group flex w-full cursor-pointer flex-col gap-2"
                 >
-                  <div className="rounded-[12px] border border-border p-[4px]">
+                  <div className="rounded-[12px] border border-border p-[4px] transition duration-300 group-hover:border-foreground/25 group-hover:shadow-md motion-safe:group-hover:-translate-y-1 group-focus-visible:border-foreground/50">
                     <div className="relative h-[200px] w-full overflow-hidden rounded-[8px] border border-border bg-muted/40 select-none sm:h-[170px] md:h-[200px]">
                       {/* Hover BG */}
                       <div

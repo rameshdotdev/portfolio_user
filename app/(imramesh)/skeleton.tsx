@@ -22,38 +22,38 @@ export function ProfileSkeleton() {
       aria-label="Loading profile"
       className="relative"
     >
-      <div aria-hidden="true" className="flex flex-col gap-2 sm:flex-row sm:items-stretch sm:justify-between sm:gap-3 motion-reduce:**:animate-none">
-        <div className="flex min-w-0 flex-1 items-center gap-3">
-          <div className="relative shrink-0 rounded-xl border border-border p-1">
-            <Skeleton className="size-[clamp(5rem,25vw,6.25rem)] rounded-lg md:size-29" />
-            <div className="absolute -right-2 -bottom-2 hidden size-6 items-center justify-center rounded-full border-2 border-border bg-background shadow-lg md:flex">
+      <div aria-hidden="true" className="grid grid-cols-[auto_minmax(0,1fr)_auto] grid-rows-[2rem_1fr_auto] items-center gap-x-1 sm:flex sm:items-stretch sm:justify-between sm:gap-3 motion-reduce:**:animate-none">
+        <div className="contents sm:flex sm:min-w-0 sm:flex-1 sm:items-center sm:gap-3">
+          <div className="relative row-span-3 mr-2 shrink-0 rounded-xl sm:mr-0 border border-border p-1">
+            <Skeleton className="w-[clamp(4rem,20vw,6.25rem)] h-[clamp(5rem,23.5vw,7.25rem)] sm:size-25 rounded-lg md:size-29" />
+            <div className="absolute -right-2 -bottom-2 flex size-6 items-center justify-center rounded-full border-2 border-border bg-background shadow-lg">
               <Skeleton className="size-2 rounded-full" />
             </div>
           </div>
 
-          <div className="flex min-w-0 flex-1 flex-col justify-center gap-3 pt-2 pb-6 sm:self-stretch sm:justify-between sm:gap-0 sm:py-1">
-            <Skeleton className="size-4 rounded-full md:mt-2" />
-            <div className="space-y-2 sm:-mb-1">
-              <div className="flex items-center gap-1.5">
-                <Skeleton className="h-5 w-32 sm:h-6 sm:w-40" />
+          <div className="max-sm:contents flex min-w-0 flex-1 flex-col justify-between self-stretch sm:gap-0 sm:py-1">
+            <Skeleton className="col-start-2 row-start-1 size-4 rounded-full md:mt-2" />
+            <div className="max-sm:contents sm:space-y-2 sm:-mb-1">
+              <div className="col-start-2 col-span-2 row-start-2 flex items-center gap-1.5">
+                <Skeleton className="h-6 w-32 sm:w-40" />
                 <Skeleton className="size-5 shrink-0 rounded-full" />
               </div>
-              <Skeleton className="h-3.5 w-28 max-w-full" />
+              <Skeleton className="col-start-2 row-start-3 h-3.5 w-28 max-w-full max-sm:mb-1.5" />
             </div>
           </div>
         </div>
 
         {!active && (
-          <div className="order-first flex flex-col items-end sm:order-last">
-            <div className="-mr-1 flex sm:-mr-2 sm:gap-0.5">
+          <div className="max-sm:contents sm:flex sm:flex-col sm:items-end sm:justify-between">
+            <div className="col-start-2 col-span-2 row-start-1 flex justify-self-end gap-4 sm:-mr-2 sm:gap-0">
               {["search", "sound", "theme", "receipt"].map(tool => (
-                <div key={tool} className={tool === "sound" || tool === "receipt" ? "hidden size-9 place-items-center sm:grid" : "grid size-9 place-items-center"}>
-                  <Skeleton className="size-5 rounded-md" />
+                <div key={tool} className={tool === "receipt" ? "hidden size-[30px] place-items-center sm:grid" : "grid size-4 sm:size-[30px] place-items-center"}>
+                  <Skeleton className="size-4 sm:size-5 rounded-md" />
                 </div>
               ))}
             </div>
-            <div className="max-sm:absolute bottom-0 right-0 flex h-5 items-center gap-1.5 sm:mt-auto sm:h-6">
-              <Eye className="size-4 text-muted-foreground sm:mt-1" />
+            <div className="col-start-3 row-start-3 max-sm:mb-1.5 flex h-5 items-center gap-1.5">
+              <Eye className="size-4 sm:size-3.5 text-muted-foreground" />
               <ViewCountSkeleton />
             </div>
           </div>

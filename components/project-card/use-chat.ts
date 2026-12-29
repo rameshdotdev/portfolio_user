@@ -48,6 +48,7 @@ export function useChat(options?: UseChatOptions) {
     sendMessage,
     stop,
     setMessages,
+    clearError,
     status,
     error,
   } = useAIChat({
@@ -127,8 +128,9 @@ export function useChat(options?: UseChatOptions) {
   const reset = useCallback(() => {
     stop();
     hasStartedChatRef.current = false;
+    clearError();
     setMessages([]);
-  }, [setMessages, stop]);
+  }, [clearError, setMessages, stop]);
 
   return {
     messages,

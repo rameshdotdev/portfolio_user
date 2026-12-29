@@ -1,4 +1,6 @@
 "use client";
+import { MotionConfig } from "framer-motion";
+import { ScrollProgress } from "@/components/scroll-progress";
 import React from "react";
 import BgDotGrid from "@/components/bg-dot-grid";
 import HorizontalDashedBorder from "@/components/horizontal-dashed-border";
@@ -14,7 +16,8 @@ export default function Layout({
   children: React.ReactNode;
 }>) {
   return (
-    <div>
+    <MotionConfig reducedMotion="user">
+      <ScrollProgress />
       <TooltipProvider delayDuration={120}>
         <SoundProvider>
           <VisitorTracker />
@@ -33,6 +36,6 @@ export default function Layout({
         </SoundProvider>
 
       </TooltipProvider>
-    </div>
+    </MotionConfig>
   );
 }

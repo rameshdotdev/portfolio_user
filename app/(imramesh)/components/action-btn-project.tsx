@@ -28,8 +28,8 @@ function ProjectActionsBtn({ githubUrl, websiteUrl, postUrl }: ActionsUrl) {
       icon: <BsGithub className="size-4 md:size-5" />,
     },
     {
-      key: "website",
-      label: "Website",
+      key: "Live Preview",
+      label: "Live Preview",
       href: websiteUrl,
       icon: <Globe className="size-4 md:size-5" />,
     },

@@ -3,14 +3,12 @@ import CalendarButton from "@/components/calendar-button";
 import EmailButton from "@/components/email-button";
 import BlurFade from "@/components/magicui/blur-fade";
 import { useAppSelector } from "@/hooks/hooks";
-import { useMediaQuery } from "@/hooks/use-media-query";
 import { BLUR_FADE_DELAY } from "@/lib/utils";
 import { getContactData } from "@/store/features/contactSlice";
 import { getActiveCharacter } from "@/store/features/heroSlice";
 import ReactMarkdown from "react-markdown";
 
 function About() {
-  const isSmallMobile = useMediaQuery("(max-width: 372px)");
   const user = useAppSelector(getActiveCharacter);
   const contact = useAppSelector(getContactData);
   return (
@@ -27,9 +25,7 @@ function About() {
         </BlurFade>
       </div>
       <div>
-        <div
-          className={`flex ${isSmallMobile ? "flex-col" : ""} pt-4.5 gap-2 select-none`}
-        >
+        <div className="flex flex-col min-[390px]:flex-row pt-4.5 gap-2 select-none max-sm:[&_a]:min-h-11">
           <BlurFade delay={BLUR_FADE_DELAY * 4}>
             <CalendarButton />
           </BlurFade>

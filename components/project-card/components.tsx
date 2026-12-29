@@ -1,8 +1,17 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { ArrowUp, Bug, Layers, ListChecks, Workflow } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
+import {
+  ArrowUp,
+  Bug,
+  Check,
+  Copy,
+  Trash2,
+  Layers,
+  ListChecks,
+  Workflow,
+} from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
@@ -49,6 +58,7 @@ function ChatProvider({
 
 function GeminiLogo({ className }: { className?: string }) {
   const id = React.useId();
+  const reducedMotion = useReducedMotion();
 
   return (
     <svg
@@ -66,28 +76,34 @@ function GeminiLogo({ className }: { className?: string }) {
           y2="100%"
         >
           <stop offset="0%" stopColor="#4285F4">
-            <animate
-              attributeName="stop-color"
-              values="#4285F4;#EA4335;#FBBC05;#34A853;#4285F4"
-              dur="4s"
-              repeatCount="indefinite"
-            />
+            {!reducedMotion && (
+              <animate
+                attributeName="stop-color"
+                values="#4285F4;#EA4335;#FBBC05;#34A853;#4285F4"
+                dur="4s"
+                repeatCount="indefinite"
+              />
+            )}
           </stop>
           <stop offset="50%" stopColor="#9B72CB">
-            <animate
-              attributeName="stop-color"
-              values="#9B72CB;#D96570;#F9AB00;#0F9D58;#9B72CB"
-              dur="4s"
-              repeatCount="indefinite"
-            />
+            {!reducedMotion && (
+              <animate
+                attributeName="stop-color"
+                values="#9B72CB;#D96570;#F9AB00;#0F9D58;#9B72CB"
+                dur="4s"
+                repeatCount="indefinite"
+              />
+            )}
           </stop>
           <stop offset="100%" stopColor="#D96570">
-            <animate
-              attributeName="stop-color"
-              values="#D96570;#FBBC05;#34A853;#4285F4;#D96570"
-              dur="4s"
-              repeatCount="indefinite"
-            />
+            {!reducedMotion && (
+              <animate
+                attributeName="stop-color"
+                values="#D96570;#FBBC05;#34A853;#4285F4;#D96570"
+                dur="4s"
+                repeatCount="indefinite"
+              />
+            )}
           </stop>
         </linearGradient>
       </defs>
@@ -129,6 +145,60 @@ function ThinkingIndicator() {
         </div>
       </div>
     </motion.div>
+  );
+}
+
+function CopyResponse({ text }: { text: string }) {
+  const [status, setStatus] = useState("Copy");
+  useEffect(() => {
+    if (status === "Copy") return;
+    const timer = setTimeout(() => setStatus("Copy"), 2000);
+    return () => clearTimeout(timer);
+  }, [status]);
+
+  return (
+    <button
+      type="button"
+      aria-live="polite"
+      className="mt-1 inline-flex min-h-10 items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground cursor-pointer"
+      onClick={async () => {
+        try {
+          await navigator.clipboard.writeText(text);
+          setStatus("Copied");
+        } catch {
+          setStatus("Copy failed");
+        }
+      }}
+    >
+      {status === "Copied" ? (
+        <Check className="size-4" />
+      ) : (
+        <Copy className="size-4" />
+      )}
+      {status}
+    </button>
+  );
+}
+
+function ChatHeading() {
+  const { state, actions } = useChatContext();
+  return (
+    <div className="flex items-center justify-between">
+      <h2 className="flex items-center gap-2 font-semibold text-title">
+        <GeminiLogo className="size-5" />
+        Ask Gemini
+      </h2>
+      {state.messages.length > 0 && (
+        <button
+          type="button"
+          onClick={actions.reset}
+          disabled={state.isLoading}
+          className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground disabled:opacity-50"
+        >
+          <Trash2 className="size-4" /> Clear chat
+        </button>
+      )}
+    </div>
   );
 }
 
@@ -184,6 +254,7 @@ function ChatMessage({ message }: { message: ChatMessage }) {
         >
           {message.content}
         </ReactMarkdown>
+        {!message.isStreaming && <CopyResponse text={message.content} />}
         {message.isStreaming && message.content && (
           <motion.span
             className="inline-block w-1.5 h-4 ml-0.5 bg-foreground/70 rounded-sm align-middle"
@@ -236,10 +307,26 @@ function ChatInput({ placeholder = "Ask Gemini", autoFocus }: ChatInputProps) {
   const canSubmit = input.trim() && !state.isLoading;
 
   const suggestedPrompts = [
-    { label: "Tech stack", icon: Layers, prompt: "What technologies does this project use?" },
-    { label: "Hardest bug", icon: Bug, prompt: "What was the hardest bug to fix?" },
-    { label: "Key features", icon: ListChecks, prompt: "What are the key features?" },
-    { label: "How it works", icon: Workflow, prompt: "How does this project work?" },
+    {
+      label: "Tech stack",
+      icon: Layers,
+      prompt: "What technologies does this project use?",
+    },
+    {
+      label: "Hardest bug",
+      icon: Bug,
+      prompt: "What was the hardest bug to fix?",
+    },
+    {
+      label: "Key features",
+      icon: ListChecks,
+      prompt: "What are the key features?",
+    },
+    {
+      label: "How it works",
+      icon: Workflow,
+      prompt: "How does this project work?",
+    },
   ];
 
   useEffect(() => {
@@ -301,7 +388,7 @@ function ChatInput({ placeholder = "Ask Gemini", autoFocus }: ChatInputProps) {
                 transition={{ ...springTransition, delay: i * 0.05 }}
                 onClick={() => actions.sendMessage(prompt)}
                 className={cn(
-                  "inline-flex items-center justify-center gap-1.5 rounded-full border border-border px-2 sm:px-3 py-2 text-xs font-medium",
+                  "inline-flex items-center justify-center gap-1.5 rounded-full border border-border min-h-11 sm:min-h-9 px-2 sm:px-3 py-2 text-xs font-medium",
                   "cursor-pointer text-foreground hover:bg-muted hover:text-title transition-colors",
                 )}
               >
@@ -350,8 +437,8 @@ function ChatInput({ placeholder = "Ask Gemini", autoFocus }: ChatInputProps) {
             whileTap={canSubmit ? { scale: 0.95 } : undefined}
             transition={springTransition}
             className={cn(
-              "absolute right-2 bottom-2",
-              "size-9 flex items-center justify-center",
+              "absolute right-1 bottom-1",
+              "size-11 flex items-center justify-center",
               "rounded-full cursor-pointer",
               "bg-foreground text-background",
               "disabled:cursor-not-allowed",
@@ -374,10 +461,7 @@ export function ProjectChat(projectContext: ProjectContext) {
   return (
     <ChatProvider projectContext={projectContext}>
       <section className="flex w-full flex-col gap-3 px-4 py-5">
-        <h2 className="flex items-center gap-2 font-semibold text-title">
-          <GeminiLogo className="size-5" />
-          Ask Gemini
-        </h2>
+        <ChatHeading />
         <ChatMessages />
         <ChatInputWrapper>
           <ChatInput placeholder="Ask about this project…" autoFocus />

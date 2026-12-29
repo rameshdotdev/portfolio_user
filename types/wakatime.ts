@@ -14,6 +14,7 @@ export type WakaTimeCombined = {
 };
 
 export type WakaTimeYesterdayResponse = {
+  isOnline?: boolean;
   source: WakaTimeSource;
   date: string | null; // "2026-01-23"
   combined: WakaTimeCombined;

@@ -1,7 +1,8 @@
 import { useSoundSettings } from "@/providers/sound-provider";
 import { useSoundFile } from "@/hooks/use-sound-file";
 import { SOUND_FILES } from "@/lib/utils";
-import { RotateCcw } from "lucide-react";
+import { PiUserSwitch, PiUserSwitchFill } from "react-icons/pi";
+import { useAppSelector } from "@/hooks/hooks";
 
 function SwitchProfile({
   activeIndex,
@@ -10,6 +11,11 @@ function SwitchProfile({
   activeIndex: 0 | 1;
   onClick: () => void;
 }) {
+  const Icon = activeIndex === 0 ? PiUserSwitch : PiUserSwitchFill;
+  const nextName = useAppSelector(
+    (state) => state.hero.characters?.[activeIndex === 0 ? 1 : 0]?.name,
+  );
+  const label = nextName ? `Switch to ${nextName}` : "Switch profile";
   const { play } = useSoundFile({
     volume: 0.7,
     enabled: useSoundSettings().enabled,
@@ -21,27 +27,12 @@ function SwitchProfile({
         onClick();
         play("glitch");
       }}
-      className="relative size-4 cursor-pointer after:absolute after:-inset-3 md:mt-2"
-      aria-label="Switch character"
-      title="Switch character"
+      className="relative col-start-2 row-start-1 grid size-4 place-items-center cursor-pointer rounded-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring after:absolute after:-inset-3 "
+      aria-label={label}
+      title={label}
       data-ignore-button="true"
     >
-      {activeIndex === 0 ? (
-        <RotateCcw className="size-3 rotate-120 text-muted-foreground transition-all duration-300 group-hover:text-foreground" />
-      ) : (
-        <svg
-          stroke="currentColor"
-          fill="currentColor"
-          strokeWidth="0"
-          viewBox="0 0 512 512"
-          className="text-muted-foreground transition-all duration-300 group-hover:text-foreground"
-          height="12"
-          width="12"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path d="M448 256c0-106-86-192-192-192l0 384c106 0 192-86 192-192zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256z"></path>
-        </svg>
-      )}
+      <Icon aria-hidden="true" className="size-4 sm:size-5" />
     </button>
   );
 }
