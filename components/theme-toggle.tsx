@@ -1,5 +1,6 @@
 "use client";
 
+import { useSoundSettings } from "@/providers/sound-provider";
 import { useEffect, useState } from "react";
 import { flushSync } from "react-dom";
 import { useTheme } from "next-themes";
@@ -16,7 +17,7 @@ export function ThemeToggle({ className }: { className?: string }) {
   const dispatch = useAppDispatch();
   const { play } = useSoundFile({
     volume: 1,
-    enabled: true,
+    enabled: useSoundSettings().enabled,
     sounds: SOUND_FILES,
   });
   /* Prevent hydration mismatch */

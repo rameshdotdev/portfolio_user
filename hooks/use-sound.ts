@@ -12,7 +12,7 @@ interface UseSoundOptions {
 // Create audio context lazily to avoid issues with SSR
 let audioContext: AudioContext | null = null;
 
-const getAudioContext = (): AudioContext | null => {
+export const getAudioContext = (): AudioContext | null => {
   if (typeof window === "undefined") return null;
   if (!audioContext) {
     audioContext = new (

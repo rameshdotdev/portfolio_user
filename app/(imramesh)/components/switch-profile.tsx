@@ -1,3 +1,4 @@
+import { useSoundSettings } from "@/providers/sound-provider";
 import { useSoundFile } from "@/hooks/use-sound-file";
 import { SOUND_FILES } from "@/lib/utils";
 import { RotateCcw } from "lucide-react";
@@ -11,7 +12,7 @@ function SwitchProfile({
 }) {
   const { play } = useSoundFile({
     volume: 0.7,
-    enabled: true,
+    enabled: useSoundSettings().enabled,
     sounds: SOUND_FILES,
   });
   return (

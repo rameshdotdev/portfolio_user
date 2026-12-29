@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { Eye } from "lucide-react";
-import { ThemeToggle } from "@/components/theme-toggle";
+import { useReceipt } from "./receipt-machine";
+import PortfolioTools from "./portfolio-tools";
 import { useAppDispatch, useAppSelector } from "@/hooks/hooks";
 import { getContactData } from "@/store/features/contactSlice";
 import SlotCounter, { type SlotCounterRef } from "react-slot-counter";
@@ -33,6 +34,7 @@ import { useFetch } from "@/hooks/use-fetch";
 import { Hero } from "@/types/profile";
 
 export default function Profile() {
+  const { active } = useReceipt();
   const dispatch = useAppDispatch();
   const activeIndex = useAppSelector(getActiveIndex);
   const user = useAppSelector(getActiveCharacter);
@@ -90,7 +92,7 @@ export default function Profile() {
   if (!user) return null;
 
   return (
-    <div className="relative flex items-stretch justify-between">
+    <div className={`relative flex items-stretch justify-between ${active ? "" : "pt-10 sm:pt-0"}`}>
       {/* Left */}
       <div className="flex items-end gap-3">
         {/* Profile Image */}
@@ -197,11 +199,12 @@ export default function Profile() {
 
       {/* Right */}
       <div className="flex flex-col items-end justify-between">
-        <ThemeToggle className="-mt-2 md:mt-0 -mr-2 cursor-pointer rounded-md border border-transparent p-1.5 text-muted-foreground transition-colors duration-300 hover:border-border hover:bg-muted/50 hover:text-foreground" />
+        <PortfolioTools />
 
         <div
+          hidden={active}
           title="Visitor Count"
-          className="-mb-1 md:-mb-0.9 flex items-center justify-center gap-1.5 font-medium text-muted-foreground transition-all duration-300 hover:text-foreground select-none"
+          className="absolute left-0 top-0 flex h-9 sm:static sm:mt-auto sm:h-auto items-center justify-center gap-1.5 font-medium text-muted-foreground transition-all duration-300 hover:text-foreground select-none"
         >
           <Eye className="h-4 w-4 mt-1" />
 
@@ -215,7 +218,7 @@ export default function Profile() {
         </div>
       </div>
 
-      <FloatingHireMe email={contact.email} />
+      {!active && <FloatingHireMe email={contact.email} />}
 
       <ImagePreviewModal
         open={previewOpen}

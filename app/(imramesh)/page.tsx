@@ -23,6 +23,7 @@ import AboutSocials from "./components/section/about-socials";
 import { useAppSelector } from "@/hooks/hooks";
 import { getWorksData } from "@/store/features/workSlice";
 import { selectProjects } from "@/store/features/projectSlice";
+import { useReceipt } from "./components/receipt-machine";
 import GradualBlur from "@/components/GradualBlur";
 /* -------------------------------------------------------------------------- */
 /*                              Dynamic Imports                               */
@@ -84,6 +85,7 @@ const BelowFoldContent = memo(function BelowFoldContent() {
 /* -------------------------------------------------------------------------- */
 
 export default function Page() {
+  const { active } = useReceipt();
   return (
     <>
       <section id="hero" className="flow-root">
@@ -133,14 +135,9 @@ export default function Page() {
       </section>
       
 
- <GradualBlur
-            position="bottom"
-            height="5rem"
-            target="page"
-            zIndex={1}
-            strength={2}
-            divCount={5}
-          />
+      {!active && (
+        <GradualBlur position="bottom" height="5rem" target="page" zIndex={1} strength={2} divCount={5} />
+      )}
     </>
   );
 }

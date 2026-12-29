@@ -1,4 +1,5 @@
 "use client";
+import { useSoundSettings } from "@/providers/sound-provider";
 import Image from "next/image";
 import {
   Tooltip,
@@ -26,7 +27,7 @@ export default function OfflineStatusTooltip() {
   );
   const dispatch = useAppDispatch();
   const data = useAppSelector(getYesterdayData);
-  const { play } = useSound();
+  const { play } = useSound({ enabled: useSoundSettings().enabled });
   const yesterdayText = data?.combined?.text;
   const editors = data?.editors;
   useEffect(() => {
