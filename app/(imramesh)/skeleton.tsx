@@ -47,7 +47,7 @@ export function ProfileSkeleton() {
           <div className="order-first flex flex-row-reverse items-center justify-between sm:order-last sm:flex-col sm:items-end">
             <div className="-mr-1 flex sm:-mr-2 sm:gap-0.5">
               {["search", "sound", "theme", "receipt"].map(tool => (
-                <div key={tool} className={tool === "receipt" ? "hidden size-9 place-items-center sm:grid" : "grid size-9 place-items-center"}>
+                <div key={tool} className={tool === "sound" || tool === "receipt" ? "hidden size-9 place-items-center sm:grid" : "grid size-9 place-items-center"}>
                   <Skeleton className="size-5 rounded-md" />
                 </div>
               ))}

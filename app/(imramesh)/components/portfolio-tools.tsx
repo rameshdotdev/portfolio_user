@@ -11,11 +11,11 @@ import { useReceipt } from "./receipt-machine";
 
 const button = "grid size-9 shrink-0 cursor-pointer place-items-center rounded-md border border-transparent text-muted-foreground transition-colors hover:border-border hover:bg-muted/60 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-[19px]";
 
-export function SoundButton() {
+export function SoundButton({ className = "" }: { className?: string }) {
   const { enabled, setEnabled } = useSoundSettings();
   const label = enabled ? "Mute sounds" : "Enable sounds";
   return (
-    <button type="button" data-ignore-button="true" className={button}
+    <button type="button" data-ignore-button="true" className={button + " " + className}
       title={label} aria-label={label} onClick={() => setEnabled(!enabled)}>
       {enabled ? <Volume2 /> : <VolumeX />}
     </button>
@@ -50,7 +50,7 @@ export default function PortfolioTools({ inline = false }: { inline?: boolean })
     <div hidden={active} className={`flex items-center sm:gap-0.5 ${inline ? "shrink-0" : "-mr-1 sm:-mr-2"}`}>
       <button className={button} aria-label="Search portfolio" aria-keyshortcuts="Control+k Meta+k"
         title="Search (Ctrl / ⌘ K)" onClick={open}><Search /></button>
-      <SoundButton />
+      <SoundButton className={inline ? "" : "max-sm:hidden"} />
       <div ref={theme}><ThemeToggle className={button} /></div>
       <button className={button + " max-sm:hidden"} aria-label="Open receipt machine" title="Receipt machine"
         onClick={start}><LiaReceiptSolid /></button>
