@@ -100,11 +100,6 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
             excerpt={project.description?.join(" ") ?? ""}
             github={project.links.github ?? ""}
           />
-          <HorizontalDashedBorder />
-          <a className="flex items-center gap-2 p-4 hover:underline"
-            href={"mailto:" + contact.email + "?subject=" + encodeURIComponent(project.title)}>
-            <Mail size={16} /> Ask about this project
-          </a>
         </div>
       </VerticalDashedBorderLayout>
     </>

@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { ArrowUp } from "lucide-react";
+import { ArrowUp, Bug, Layers, ListChecks, Workflow } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
@@ -211,14 +211,15 @@ function ChatMessages() {
   }, [state.messages]);
 
   return (
-    <div className="flex-1">
-      <div ref={scrollRef} className="h-full p-4">
-        <div className="flex flex-col gap-3">
-          {state.messages.map((message) => (
-            <ChatMessage key={message.id} message={message} />
-          ))}
-        </div>
-      </div>
+    <div
+      ref={scrollRef}
+      role="log"
+      aria-label="Gemini conversation"
+      className="flex max-h-[50vh] flex-col gap-3 overflow-y-auto [overflow-wrap:anywhere] empty:hidden"
+    >
+      {state.messages.map((message) => (
+        <ChatMessage key={message.id} message={message} />
+      ))}
     </div>
   );
 }
@@ -235,10 +236,10 @@ function ChatInput({ placeholder = "Ask Gemini", autoFocus }: ChatInputProps) {
   const canSubmit = input.trim() && !state.isLoading;
 
   const suggestedPrompts = [
-    "Tech stack?",
-    "Hardest bug?",
-    "Features?",
-    "How it works?",
+    { label: "Tech stack", icon: Layers, prompt: "What technologies does this project use?" },
+    { label: "Hardest bug", icon: Bug, prompt: "What was the hardest bug to fix?" },
+    { label: "Key features", icon: ListChecks, prompt: "What are the key features?" },
+    { label: "How it works", icon: Workflow, prompt: "How does this project work?" },
   ];
 
   useEffect(() => {
@@ -282,16 +283,16 @@ function ChatInput({ placeholder = "Ask Gemini", autoFocus }: ChatInputProps) {
   };
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-3">
       <AnimatePresence>
         {state.messages.length === 0 && (
           <motion.div
             initial={{ opacity: 0, y: 5 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 5 }}
-            className="flex flex-wrap gap-1.5 px-0.5"
+            className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap"
           >
-            {suggestedPrompts.map((prompt, i) => (
+            {suggestedPrompts.map(({ label, icon: Icon, prompt }, i) => (
               <motion.button
                 key={prompt}
                 type="button"
@@ -300,13 +301,12 @@ function ChatInput({ placeholder = "Ask Gemini", autoFocus }: ChatInputProps) {
                 transition={{ ...springTransition, delay: i * 0.05 }}
                 onClick={() => actions.sendMessage(prompt)}
                 className={cn(
-                  "text-[10px] sm:text-xs px-2.5 py-1 rounded-full border border-border/50",
-                  "bg-muted/30 hover:bg-muted/50 hover:border-border",
-                  "text-muted-foreground hover:text-foreground",
-                  "transition-all duration-200 whitespace-nowrap",
+                  "inline-flex items-center justify-center gap-1.5 rounded-full border border-border px-2 sm:px-3 py-2 text-xs font-medium",
+                  "cursor-pointer text-foreground hover:bg-muted hover:text-title transition-colors",
                 )}
               >
-                {prompt}
+                <Icon className="size-3.5 text-muted-foreground" aria-hidden />
+                {label}
               </motion.button>
             ))}
           </motion.div>
@@ -317,16 +317,12 @@ function ChatInput({ placeholder = "Ask Gemini", autoFocus }: ChatInputProps) {
         <div
           className={cn(
             "relative flex items-end",
-            "bg-muted/30 rounded-md",
-            "ring-1 ring-border/50",
-            "focus-within:ring-border focus-within:bg-muted/40",
-            "transition-all duration-200",
+            "rounded-2xl border border-border bg-background shadow-sm",
+            "focus-within:border-blue-500/60 focus-within:ring-3 focus-within:ring-blue-500/10 transition-shadow",
           )}
         >
-          <div className="absolute left-3 bottom-3 pointer-events-none">
-            <GeminiLogo className="size-4" />
-          </div>
           <textarea
+            aria-label="Ask Gemini about this project"
             ref={textareaRef}
             rows={1}
             value={input}
@@ -335,14 +331,15 @@ function ChatInput({ placeholder = "Ask Gemini", autoFocus }: ChatInputProps) {
             placeholder={placeholder}
             className={cn(
               "w-full bg-transparent",
-              "pl-10 pr-12 py-2.5 text-sm",
-              "placeholder:text-muted-foreground/50",
+              "pl-4 pr-14 py-3.5 text-base sm:text-sm leading-6",
+              "placeholder:text-muted-foreground",
               "focus:outline-none",
               "resize-none overflow-y-auto",
               "min-h-[40px] max-h-[80px]",
             )}
           />
           <motion.button
+            aria-label="Send question"
             type="submit"
             disabled={!canSubmit}
             initial={false}
@@ -353,9 +350,9 @@ function ChatInput({ placeholder = "Ask Gemini", autoFocus }: ChatInputProps) {
             whileTap={canSubmit ? { scale: 0.95 } : undefined}
             transition={springTransition}
             className={cn(
-              "absolute right-1 top-1/2 -translate-y-1/2",
-              "size-8 flex items-center justify-center",
-              "rounded-md",
+              "absolute right-2 bottom-2",
+              "size-9 flex items-center justify-center",
+              "rounded-full cursor-pointer",
               "bg-foreground text-background",
               "disabled:cursor-not-allowed",
               "shadow-sm",
@@ -370,18 +367,22 @@ function ChatInput({ placeholder = "Ask Gemini", autoFocus }: ChatInputProps) {
 }
 
 function ChatInputWrapper({ children }: { children: React.ReactNode }) {
-  return <div className="p-4 lg:p-6 shrink-0">{children}</div>;
+  return <div className="shrink-0">{children}</div>;
 }
 
 export function ProjectChat(projectContext: ProjectContext) {
   return (
     <ChatProvider projectContext={projectContext}>
-      <div className="w-full flex flex-col">
+      <section className="flex w-full flex-col gap-3 px-4 py-5">
+        <h2 className="flex items-center gap-2 font-semibold text-title">
+          <GeminiLogo className="size-5" />
+          Ask Gemini
+        </h2>
         <ChatMessages />
         <ChatInputWrapper>
-          <ChatInput placeholder="Ask Gemini about this project." autoFocus />
+          <ChatInput placeholder="Ask about this project…" autoFocus />
         </ChatInputWrapper>
-      </div>
+      </section>
     </ChatProvider>
   );
 }
