@@ -31,7 +31,7 @@ export function ProfileSkeleton() {
             </div>
           </div>
 
-          <div className="flex min-w-0 flex-1 flex-col justify-center gap-3 sm:self-stretch sm:justify-between sm:gap-0 sm:py-1">
+          <div className="flex min-w-0 flex-1 flex-col justify-center gap-3 pt-2 pb-6 sm:self-stretch sm:justify-between sm:gap-0 sm:py-1">
             <Skeleton className="size-4 rounded-full md:mt-2" />
             <div className="space-y-2 sm:-mb-1">
               <div className="flex items-center gap-1.5">
@@ -44,7 +44,7 @@ export function ProfileSkeleton() {
         </div>
 
         {!active && (
-          <div className="order-first flex flex-row-reverse items-center justify-between sm:order-last sm:flex-col sm:items-end">
+          <div className="order-first flex flex-col items-end sm:order-last">
             <div className="-mr-1 flex sm:-mr-2 sm:gap-0.5">
               {["search", "sound", "theme", "receipt"].map(tool => (
                 <div key={tool} className={tool === "sound" || tool === "receipt" ? "hidden size-9 place-items-center sm:grid" : "grid size-9 place-items-center"}>
@@ -52,7 +52,7 @@ export function ProfileSkeleton() {
                 </div>
               ))}
             </div>
-            <div className="flex h-9 items-center gap-1.5 sm:h-6">
+            <div className="max-sm:absolute bottom-0 right-0 flex h-5 items-center gap-1.5 sm:mt-auto sm:h-6">
               <Eye className="size-4 text-muted-foreground sm:mt-1" />
               <ViewCountSkeleton />
             </div>

@@ -112,7 +112,7 @@ export default function Profile() {
         </div>
 
         {/* Name + Title */}
-        <div className="flex min-w-0 flex-1 flex-col justify-center gap-3 pt-2 select-none sm:self-stretch sm:justify-between sm:gap-0 sm:py-1">
+        <div className="flex min-w-0 flex-1 flex-col justify-center gap-3 pt-2 pb-6 select-none sm:self-stretch sm:justify-between sm:gap-0 sm:py-1">
           <SwitchProfile
             activeIndex={activeIndex}
             onClick={() => dispatch(switchCharacter())}
@@ -191,12 +191,12 @@ export default function Profile() {
       </div>
 
       {/* Right */}
-      <div hidden={active} className="order-first flex flex-row-reverse items-center justify-between sm:order-last sm:flex-col sm:items-end">
+      <div hidden={active} className="order-first flex flex-col items-end sm:order-last">
         <PortfolioTools />
 
         <div
           title="Visitor Count"
-          className="flex h-9 sm:mt-auto sm:h-auto items-center justify-center gap-1.5 font-medium text-muted-foreground transition-all duration-300 hover:text-foreground select-none"
+          className="max-sm:absolute bottom-0 right-0 flex h-5 sm:mt-auto sm:h-auto items-center justify-center gap-1.5 font-medium text-muted-foreground transition-colors duration-300 hover:text-foreground select-none"
         >
           <Eye className="size-4 sm:mt-1" />
 
