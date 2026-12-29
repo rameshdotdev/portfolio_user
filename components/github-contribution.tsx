@@ -1,13 +1,44 @@
 "use client";
-import { Gitmap, ContributionDay } from "./ui/gitmap";
-import { addDays } from "date-fns";
-import { cn } from "@/lib/utils";
 import { useEffect, useState } from "react";
+import { Gitmap, type ContributionDay } from "./ui/gitmap";
+import { format, parseISO } from "date-fns";
+import { contributions as snapshot } from "@/data/portfolio/contributions";
+
+const activityUrl = "https://github-contributions-api.jogruber.de/v4/rameshdotdev?y=last";
 
 export function GithubContributions() {
-  const [contributions, setContributions] = useState<ContributionDay[]>([]);
-  const [loaded, setLoaded] = useState(false);
-  const API_BASE = "https://github-contributions-api.jogruber.de/v4";
+  const [contributions, setContributions] = useState(snapshot);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function refresh() {
+      try {
+        const response = await fetch(activityUrl, {
+          signal: controller.signal,
+          cache: "no-store",
+        });
+        if (!response.ok) return;
+
+        const { contributions: days } = await response.json();
+        if (!Array.isArray(days) || !days.length) return;
+        const year = days.slice(-366);
+        if (!year.every((day): day is ContributionDay =>
+          typeof day?.date === "string" && !isNaN(parseISO(day.date).getTime()) &&
+          Number.isInteger(day.count) && day.count >= 0 &&
+          Number.isInteger(day.level) && day.level >= 0 && day.level <= 4
+        )) return;
+
+        if (!controller.signal.aborted) setContributions(year);
+      } catch {
+        // Keep the dated snapshot when GitHub activity is unavailable.
+      }
+    }
+
+    void refresh();
+    return () => controller.abort();
+  }, []);
+
   const colors = {
     empty: "var(--gitmap-ocean-empty)",
     level1: "var(--gitmap-ocean-level-1)",
@@ -15,25 +46,8 @@ export function GithubContributions() {
     level3: "var(--gitmap-ocean-level-3)",
     level4: "var(--gitmap-ocean-level-4)",
   };
-  useEffect(() => {
-    if (loaded) return;
-    const fetchContributions = async () => {
-      const res = await fetch(`${API_BASE}/rameshdotdev`, {
-        next: { revalidate: 3600 },
-      });
-      const data = await res.json();
-      setContributions(data.contributions);
-      setLoaded(true);
-    };
-
-    fetchContributions();
-  }, [loaded]);
-
-  if (!contributions.length) {
-    return <GitmapSkeleton />;
-  }
-
-  const today = new Date();
+  const from = parseISO(contributions[0].date);
+  const to = parseISO(contributions[contributions.length - 1].date);
 
   return (
     <>
@@ -43,8 +57,8 @@ export function GithubContributions() {
       >
         <Gitmap
           contributions={contributions}
-          from={addDays(today, -365)}
-          to={today}
+          from={from}
+          to={to}
           colors={colors}
           showCounts={true}
           cellGap={3}
@@ -55,8 +69,7 @@ export function GithubContributions() {
 
       <footer className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px] sm:text-sm whitespace-nowrap">
         <div>
-          {contributions.reduce((sum, d) => sum + d.count, 0)} contributions in
-          the last year
+          {contributions.reduce((sum, d) => sum + d.count, 0)} contributions through {format(to, "MMM d, yyyy")}
         </div>
 
         <div className="ml-auto flex items-center gap-0.5">
@@ -79,54 +92,5 @@ export function GithubContributions() {
         </div>
       </footer>
     </>
-  );
-}
-
-export function GitmapSkeleton({ className }: { className?: string }) {
-  const weeks = 53;
-  const cellSize = 12;
-  const cellGap = 3;
-
-  return (
-    <div
-      className={cn("relative overflow-y-hidden", className)}
-      style={{ paddingLeft: 28, paddingTop: 15 }}
-    >
-      <div className="absolute -top-1 left-[28px] flex gap-8">
-        {Array.from({ length: 12 }).map((_, i) => (
-          <div key={i} className="h-3 w-5 rounded bg-muted/50 animate-pulse" />
-        ))}
-      </div>
-
-      <div className="absolute left-0 top-[15px] space-y-[19px] pt-[7px]">
-        {[0, 1, 2].map((i) => (
-          <div
-            key={i}
-            className="h-2.5 w-4 rounded bg-muted/50 animate-pulse"
-          />
-        ))}
-      </div>
-
-      <div
-        className="grid"
-        style={{
-          gridTemplateRows: `repeat(7, ${cellSize}px)`,
-          gridTemplateColumns: `repeat(${weeks}, ${cellSize}px)`,
-          gap: cellGap,
-        }}
-      >
-        {Array.from({ length: weeks * 7 }).map((_, i) => (
-          <div
-            key={i}
-            className="rounded-[2px] bg-muted animate-pulse"
-            style={{
-              width: cellSize,
-              height: cellSize,
-              opacity: 0.2 + (((i * 7 + 13) % 17) / 17) * 0.3,
-            }}
-          />
-        ))}
-      </div>
-    </div>
   );
 }

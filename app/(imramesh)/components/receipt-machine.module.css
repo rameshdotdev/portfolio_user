@@ -151,7 +151,7 @@
 .paper :global(#about) p { color: color-mix(in srgb, var(--foreground) 86%, transparent); }
 @media (min-width: 900px) {
   .paper :global(#about) p { font-size: 18px; line-height: 1.66; }
-  .paper :global(#hero) :global(.-mb-3) { margin-bottom: -6px; }
+  .paper :global(#hero) :global(.sm\:-mb-3) { margin-bottom: -6px; }
   .paper :global(#hero) :global(.text-sm) { font-size: 16px; line-height: 1.75; }
   .paper :global(#about-heading) ~ div:last-child :is(button, a) { height: 42px; font-size: 16px; }
   .paper :global(#hero) img { width: 112px; height: 112px; }
@@ -165,8 +165,7 @@
     --button: 38px;
   }
   .controls { inset: 24px 7% auto; display: flex; align-items: center; justify-content: space-between; font-size: 9px; }
-  .paper :global(#hero) h1 { min-width: 0; }
-  .paper :global(#hero) :global(.whitespace-nowrap) { white-space: normal; }
+  .paper :global(#hero) h1 { font-size: clamp(16px, 5vw, 20px); }
   .meter { order: -1; }
   .counter { margin: 0 auto 10px; }
   .paper { width: calc(var(--width) * .90); }

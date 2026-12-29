@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 // import { GoogleAnalytics } from "@next/third-parties/google";
 
 import "./globals.css";
@@ -8,14 +8,16 @@ import ReduxProvider from "@/providers/redux-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { siteConfig } from "@/app/config/site.config";
 
-const geistSans = Geist({
+const geistSans = localFont({
+  src: "../public/fonts/geist.woff2",
   variable: "--font-geist-sans",
-  subsets: ["latin"],
+  weight: "100 900",
 });
 
-const geistMono = Geist_Mono({
+const geistMono = localFont({
+  src: "../public/fonts/geistmono.woff2",
   variable: "--font-geist-mono",
-  subsets: ["latin"],
+  weight: "100 900",
 });
 
 const personId = `${siteConfig.origin}/#person`;

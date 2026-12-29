@@ -35,7 +35,7 @@ export const siteConfig: SiteConfig = {
     "SEO-friendly website",
   ],
 
-  og: "https://imramesh.in/api/og",
+  og: "https://imramesh.in/portfolio/profile-0.png",
 
   creator: {
     name: "Ramesh Kumar",

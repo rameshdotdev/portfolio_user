@@ -2,6 +2,8 @@
 
 import { memo, Suspense } from "react";
 import dynamic from "next/dynamic";
+import { ProfileSkeleton } from "./skeleton";
+import ProjectsGridList from "./components/project-list";
 
 import HorizontalDashedBorder from "@/components/horizontal-dashed-border";
 import VerticalDashedBorderLayout from "@/components/vertical-dashed-border-layout";
@@ -18,30 +20,16 @@ import EducationList from "./components/education-list";
 import { GithubContributions } from "@/components/github-contribution";
 
 import { BLUR_FADE_DELAY } from "@/lib/utils";
-import { ProfileSkeleton, ProjectsGridListSkeleton } from "./skeleton";
 import AboutSocials from "./components/section/about-socials";
 import { useAppSelector } from "@/hooks/hooks";
 import { getWorksData } from "@/store/features/workSlice";
 import { selectProjects } from "@/store/features/projectSlice";
 import { useReceipt } from "./components/receipt-machine";
 import GradualBlur from "@/components/GradualBlur";
-/* -------------------------------------------------------------------------- */
-/*                              Dynamic Imports                               */
-/* -------------------------------------------------------------------------- */
 
 const Profile = dynamic(() => import("./components/profile"), {
-  loading: () => <ProfileSkeleton />,
-  ssr: false,
+  loading: ProfileSkeleton,
 });
-
-const ProjectsGridList = dynamic(() => import("./components/project-list"), {
-  loading: () => <ProjectsGridListSkeleton />,
-  ssr: false,
-});
-
-/* -------------------------------------------------------------------------- */
-/*                           Below Fold Lazy Section                          */
-/* -------------------------------------------------------------------------- */
 
 const BelowFoldContent = memo(function BelowFoldContent() {
   const works = useAppSelector(getWorksData);

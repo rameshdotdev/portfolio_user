@@ -1,24 +1,13 @@
 "use client";
-import { getCalApi } from "@calcom/embed-react";
-import { useEffect } from "react";
 import { Button } from "./ui/button";
 
 const CalendarButton = () => {
-  useEffect(() => {
-    (async function () {
-      const cal = await getCalApi({ namespace: "15min" });
-      cal("ui", { hideEventTypeDetails: false, layout: "month_view" });
-    })();
-  }, []);
   return (
     <Button
       asChild
       className="w-full sm:w-auto cursor-pointer rounded-[8px] transition-all duration-300 group/call"
-      data-cal-namespace="15min"
-      data-cal-link="ramesh.in/15min"
-      data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'
     >
-      <div>
+      <a href="https://cal.com/ramesh.in/15min" target="_blank" rel="noopener noreferrer">
         {/* Icon animation container */}
         <div className="relative w-4 h-4 overflow-hidden">
           {/* First icon - slides up on hover */}
@@ -50,7 +39,7 @@ const CalendarButton = () => {
           </svg>
         </div>
         Book an intro call
-      </div>
+      </a>
     </Button>
   );
 };

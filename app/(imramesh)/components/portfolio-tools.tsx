@@ -47,12 +47,12 @@ export default function PortfolioTools({ inline = false }: { inline?: boolean })
   }, [isOpen, active]);
 
   return (
-    <div hidden={active} className={`flex items-center sm:gap-0.5 ${inline ? "shrink-0" : "absolute -right-1 top-0 sm:static sm:-mr-2"}`}>
+    <div hidden={active} className={`flex items-center sm:gap-0.5 ${inline ? "shrink-0" : "-mr-1 sm:-mr-2"}`}>
       <button className={button} aria-label="Search portfolio" aria-keyshortcuts="Control+k Meta+k"
         title="Search (Ctrl / ⌘ K)" onClick={open}><Search /></button>
       <SoundButton />
       <div ref={theme}><ThemeToggle className={button} /></div>
-      <button className={button} aria-label="Open receipt machine" title="Receipt machine"
+      <button className={button + " max-sm:hidden"} aria-label="Open receipt machine" title="Receipt machine"
         onClick={start}><LiaReceiptSolid /></button>
       <Dialog open={isOpen} onOpenChange={setOpen}>
         <DialogContent

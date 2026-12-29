@@ -3,25 +3,14 @@ import type { PayloadAction } from "@reduxjs/toolkit";
 import type { RootState } from "..";
 import { Hero } from "@/types/profile";
 
-const emptyCharacter = {
-  avatar: {
-    url: "https://res.cloudinary.com/dvzsnzhka/image/upload/v1768670426/zfuhgerelgo7fdovxgmd.png",
-    publicId: "zfuhgerelgo7fdovxgmd",
-  },
-  name: "Ramesh Kumar",
-  titles: ["Software Engineer", "Full Stack Developer", "Tech Enthusiast"],
-  description:
-    "Hey, I'm Ramesh a full stack developer who loves building clean, modern websites and apps where design, functionality, and even the smallest details matter, with a focus on making products that are both practical and visually satisfying.  \n\nTech stack isn't my concern, I'm flexible with whatever the project needs, though I prefer modern frameworks and tools. I'm always open for new opportunities to learn and grow.",
-  isVerified: true,
-};
+import { hero } from "@/data/portfolio/hero";
 
 type HeroState = Hero & {
   activeIndex: 0 | 1;
 };
 
 const initialState: HeroState = {
-  _id: "",
-  characters: [emptyCharacter, emptyCharacter],
+  ...hero,
   activeIndex: 0,
 };
 
@@ -45,11 +34,7 @@ export const heroSlice = createSlice({
       state.activeIndex = state.activeIndex === 0 ? 1 : 0;
     },
 
-    resetHeroData: (state) => {
-      state._id = "";
-      state.characters = [emptyCharacter, emptyCharacter];
-      state.activeIndex = 0;
-    },
+    resetHeroData: () => initialState,
   },
 });
 

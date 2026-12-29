@@ -2,69 +2,63 @@
 
 import { Skeleton } from "@/components/ui/skeleton";
 import { Eye } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { useReceipt } from "./components/receipt-machine";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import HorizontalDashedBorder from "@/components/horizontal-dashed-border";
 import VerticalDashedBorder from "@/components/virtical-dashed-border";
 import BlurFade from "@/components/magicui/blur-fade";
 import { BLUR_FADE_DELAY } from "@/lib/utils";
 
+export function ViewCountSkeleton() {
+  return <Skeleton aria-hidden="true" className="h-3.5 w-8 rounded-sm motion-reduce:animate-none" />;
+}
+
 export function ProfileSkeleton() {
+  const { active } = useReceipt();
+
   return (
-    <div className="relative flex items-stretch justify-between">
-      {/* Left */}
-      <div className="flex items-end gap-3">
-        {/* Profile Image */}
-        <div>
-          <div className="relative rounded-[12px] border border-border p-1">
-            <Skeleton className="size-25 md:size-29 rounded-[8px]" />
-            {/* OfflineStatusTooltip placeholder dot */}
-            <div className="absolute -bottom-1 -right-1 h-4 w-4 rounded-full border border-border bg-muted" />
-          </div>
-        </div>
-
-        {/* Name + Title */}
-        <div className="flex h-full flex-col justify-between py-1 select-none">
-          {/* SwitchProfile placeholder */}
-          <div className="flex items-center gap-2">
-            <Skeleton className="h-4 w-4 rounded" />
-          </div>
-
-          <div>
-            {/* Name */}
-            <div className="flex items-center gap-2">
-              <Skeleton className="h-5 w-20 md:w-40 rounded-md" />
-              {/* Verified badge placeholder */}
-              <Skeleton className="h-5 w-5 rounded-full" />
+    <div
+      role="status"
+      aria-label="Loading profile"
+      className="relative"
+    >
+      <div aria-hidden="true" className="flex flex-col gap-2 sm:flex-row sm:items-stretch sm:justify-between sm:gap-3 motion-reduce:**:animate-none">
+        <div className="flex min-w-0 flex-1 items-center gap-3">
+          <div className="relative shrink-0 rounded-xl border border-border p-1">
+            <Skeleton className="size-[clamp(5rem,25vw,6.25rem)] rounded-lg md:size-29" />
+            <div className="absolute -right-2 -bottom-2 hidden size-6 items-center justify-center rounded-full border-2 border-border bg-background shadow-lg md:flex">
+              <Skeleton className="size-2 rounded-full" />
             </div>
+          </div>
 
-            {/* Title typing placeholder */}
-            <div className="mt-1">
-              <Skeleton className="h-4 w-22 md:w-44 rounded-md" />
+          <div className="flex min-w-0 flex-1 flex-col justify-center gap-3 sm:self-stretch sm:justify-between sm:gap-0 sm:py-1">
+            <Skeleton className="size-4 rounded-full md:mt-2" />
+            <div className="space-y-2 sm:-mb-1">
+              <div className="flex items-center gap-1.5">
+                <Skeleton className="h-5 w-32 sm:h-6 sm:w-40" />
+                <Skeleton className="size-5 shrink-0 rounded-full" />
+              </div>
+              <Skeleton className="h-3.5 w-28 max-w-full" />
             </div>
           </div>
         </div>
+
+        {!active && (
+          <div className="order-first flex flex-row-reverse items-center justify-between sm:order-last sm:flex-col sm:items-end">
+            <div className="-mr-1 flex sm:-mr-2 sm:gap-0.5">
+              {["search", "sound", "theme", "receipt"].map(tool => (
+                <div key={tool} className={tool === "receipt" ? "hidden size-9 place-items-center sm:grid" : "grid size-9 place-items-center"}>
+                  <Skeleton className="size-5 rounded-md" />
+                </div>
+              ))}
+            </div>
+            <div className="flex h-9 items-center gap-1.5 sm:h-6">
+              <Eye className="size-4 text-muted-foreground sm:mt-1" />
+              <ViewCountSkeleton />
+            </div>
+          </div>
+        )}
       </div>
-
-      {/* Right */}
-      <div className="flex flex-col items-end justify-between">
-        {/* ThemeToggle placeholder */}
-        <Skeleton className="h-9 w-9 rounded-md" />
-
-        {/* Visitor Count */}
-        <div
-          title="Visitor Count"
-          className={cn(
-            "-mb-1 md:-mb-0.9 flex items-center justify-center gap-1.5",
-            "font-medium text-muted-foreground select-none",
-          )}
-        >
-          <Eye className="h-4 w-4 mt-1 opacity-60" />
-          <Skeleton className="h-4 w-10 rounded-md" />
-        </div>
-      </div>
-
-      {/* ImagePreviewModal not rendered in skeleton */}
     </div>
   );
 }

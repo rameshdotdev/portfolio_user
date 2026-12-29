@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
-import { initialProjects } from "@/store/features/projectSlice";
+import { projects } from "@/data/portfolio/projects";
 import { siteConfig } from "@/app/config/site.config";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return projects.map(({ _id }) => ({ id: _id }));
+}
 
 type Props = {
   children: ReactNode;
@@ -11,7 +17,7 @@ type Props = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
-  const project = initialProjects.find((item) => item._id === id);
+  const project = projects.find((item) => item._id === id);
 
   if (!project) return {};
 
@@ -50,7 +56,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProjectLayout({ children, params }: Props) {
   const { id } = await params;
-  const project = initialProjects.find((item) => item._id === id);
+  const project = projects.find((item) => item._id === id);
   if (!project) notFound();
 
   const projectUrl = `${siteConfig.origin}/projects/${project._id}`;
@@ -63,7 +69,7 @@ export default async function ProjectLayout({ children, params }: Props) {
     applicationCategory: "WebApplication",
     operatingSystem: "Web",
     url: projectUrl,
-    image: project.image.dark.url,
+    image: new URL(project.image.dark.url, siteConfig.origin).href,
     author: {
       "@id": `${siteConfig.origin}/#person`,
     },
@@ -79,7 +85,7 @@ export default async function ProjectLayout({ children, params }: Props) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
       />
       {children}
     </>

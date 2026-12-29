@@ -8,7 +8,7 @@ import { useMemo } from "react";
 import BlurFade from "../magicui/blur-fade";
 import { StatusDot } from "@/app/(imramesh)/components/status-dot";
 import { Project } from "@/types/project";
-import { getRandomBgImage } from "@/app/(imramesh)/components/project-list";
+import { bgImages } from "@/app/(imramesh)/components/project-list";
 import { cn } from "@/lib/utils";
 import Pin from "@/app/(imramesh)/components/pin";
 
@@ -32,7 +32,7 @@ export function ProjectCard({
   const shortDescription = useMemo(() => {
     return project.description?.[0] ?? "";
   }, [project.description]);
-  const bgImage = getRandomBgImage();
+  const bgImage = bgImages[index % bgImages.length];
   const isCompact = variant === "compact";
   return (
     <div className={cn("relative z-10", !isCompact && "p-6")}>

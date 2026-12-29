@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { initialProjects } from "@/store/features/projectSlice";
+import { projects } from "@/data/portfolio/projects";
 
 const pages = [
   { path: "", changeFrequency: "weekly" as const, priority: 1 },
@@ -17,7 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: page.priority,
   }));
 
-  const projectPages = initialProjects
+  const projectPages = projects
     .filter((project) => project.status !== "building" && project._id)
     .map((project) => ({
       url: `${origin}/projects/${project._id}`,

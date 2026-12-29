@@ -1,26 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 
 import HorizontalDashedBorder from "@/components/horizontal-dashed-border";
-import { Skeleton } from "@/components/ui/skeleton";
 import ExperienceList from "./experience-list";
-import { useAppDispatch, useAppSelector } from "@/hooks/hooks";
-import { getWorksData, setWorksData } from "@/store/features/workSlice";
-import { useFetch } from "@/hooks/use-fetch";
-import { Work } from "@/types/work";
+import { useAppSelector } from "@/hooks/hooks";
+import { getWorksData } from "@/store/features/workSlice";
 
 export default function WorksSection() {
-  const dispatch = useAppDispatch();
-  const { data } = useFetch<Work[]>("/works-at", {
-    revalidate: 120,
-    tags: ["works-at"],
-  });
-  useEffect(() => {
-    if (data) {
-      dispatch(setWorksData(data));
-    }
-  }, [data, dispatch]);
   const works = useAppSelector(getWorksData);
   const sortedWorks = useMemo(() => {
     if (!works?.length) return [];
@@ -37,17 +24,7 @@ export default function WorksSection() {
     });
   }, [works]);
 
-  const [openId, setOpenId] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!sortedWorks.length) return;
-    setOpenId(sortedWorks[0]._id); // first card open
-  }, [sortedWorks]);
-
-  // Show a skeleton while data is loading and we have no stored works
-  if (!data && (!works || works.length === 0)) {
-    return <WorksSectionSkeleton />;
-  }
+  const [openId, setOpenId] = useState<string | null>(sortedWorks[0]?._id ?? null);
 
   if (!sortedWorks.length) return null;
 
@@ -80,93 +57,5 @@ export default function WorksSection() {
         );
       })}
     </div>
-  );
-}
-
-function ExperienceExpandedSkeleton() {
-  return (
-    <div className="p-4">
-      <div className="flex justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <Skeleton className="size-12 rounded-xl" />
-
-          <div className="space-y-2">
-            <div className="flex items-center gap-2">
-              <Skeleton className="h-6 w-36" />
-              <Skeleton className="hidden h-5 w-16 rounded-md md:block" />
-            </div>
-
-            <Skeleton className="h-4 w-32" />
-          </div>
-        </div>
-
-        <div className="space-y-2 text-right">
-          <Skeleton className="ml-auto h-4 w-32" />
-          <Skeleton className="ml-auto h-4 w-24" />
-        </div>
-      </div>
-
-      <div className="mt-6 space-y-5 pl-1">
-        {Array.from({ length: 4 }).map((_, i) => (
-          <div key={i} className="flex items-center gap-3">
-            <Skeleton className="size-2 rounded-full" />
-            <Skeleton className="h-4 w-full max-w-[600px]" />
-          </div>
-        ))}
-      </div>
-
-      <div className="mt-6 flex flex-wrap gap-2">
-        {Array.from({ length: 10 }).map((_, i) => (
-          <Skeleton key={i} className="h-7 w-16 rounded-md" />
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function ExperienceCollapsedSkeleton() {
-  return (
-    <div className="p-4">
-      <div className="flex justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <Skeleton className="size-12 rounded-xl" />
-
-          <div className="space-y-2">
-            <div className="flex items-center gap-2">
-              <Skeleton className="h-6 w-32" />
-              <Skeleton className="hidden h-5 w-16 rounded-md md:block" />
-            </div>
-
-            <Skeleton className="h-4 w-28" />
-          </div>
-        </div>
-
-        <div className="space-y-2 text-right">
-          <Skeleton className="ml-auto h-4 w-28" />
-          <Skeleton className="ml-auto h-4 w-24" />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function WorksSectionSkeleton() {
-  return (
-    <section aria-labelledby="experience-heading" className="space-y-6">
-      <h2 id="experience-heading" className="sr-only">
-        Experience
-      </h2>
-
-      <div>
-        <ExperienceExpandedSkeleton />
-
-        {Array.from({ length: 3 }).map((_, i) => (
-          <div key={i}>
-            <HorizontalDashedBorder height={2} />
-            <ExperienceCollapsedSkeleton />
-          </div>
-        ))}
-      </div>
-    </section>
   );
 }

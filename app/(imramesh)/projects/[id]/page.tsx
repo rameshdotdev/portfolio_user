@@ -1,21 +1,18 @@
-"use client";
-import { useState } from "react";
 import Image from "next/image";
-import { useParams, notFound } from "next/navigation";
+import { notFound } from "next/navigation";
 import { Mail } from "lucide-react";
 import HorizontalDashedBorder from "@/components/horizontal-dashed-border";
 import ProjectActionsBtn from "../../components/action-btn-project";
 import { StatusDot } from "../../components/status-dot";
 import ProjectTeckStackChips from "../../components/project-teck-stack";
-import { useAppSelector } from "@/hooks/hooks";
-import { selectProjectById } from "@/store/features/projectSlice";
+import { projects } from "@/data/portfolio/projects";
+import { contact } from "@/data/portfolio/contact";
 import VerticalDashedBorderLayout from "@/components/vertical-dashed-border-layout";
 import Title from "../../components/title";
-import { ProjectCard } from "@/components/project-card/components";
 
-export default function Page() {
-  const params = useParams<{ id: string }>();
-  const project = useAppSelector(selectProjectById(params.id));
+export default async function Page({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const project = projects.find(item => item._id === id);
   if (!project) return notFound();
 
   return (
@@ -78,7 +75,7 @@ export default function Page() {
                   For early access, please{" "}
                   <a
                     className="group text-strong transition-colors duration-300 inline-flex items-center"
-                    href="mailto:ittsramesh.com"
+                    href={"mailto:" + contact.email}
                   >
                     <span className="relative">
                       contact me!
@@ -96,24 +93,10 @@ export default function Page() {
           <ProjectTeckStackChips stack={project.stack} />
           {/* dashed divider */}
           <HorizontalDashedBorder />
-          {/* Chat Section */}
-          <ProjectCard.ChatProvider
-            projectContext={{
-              title: project.title,
-              excerpt: project.description?.join(" ") || "",
-              github: project.links.github!,
-            }}
-          >
-            <div className="w-full flex flex-col">
-              <ProjectCard.ChatMessages />
-              <ProjectCard.ChatInputWrapper>
-                <ProjectCard.ChatInput
-                  placeholder="Ask Gemini about this project."
-                  autoFocus
-                />
-              </ProjectCard.ChatInputWrapper>
-            </div>
-          </ProjectCard.ChatProvider>
+          <a className="flex items-center gap-2 p-4 hover:underline"
+            href={"mailto:" + contact.email + "?subject=" + encodeURIComponent(project.title)}>
+            <Mail size={16} /> Ask about this project
+          </a>
         </div>
       </VerticalDashedBorderLayout>
     </>
