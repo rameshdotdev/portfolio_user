@@ -373,6 +373,19 @@ function ChatInputWrapper({ children }: { children: React.ReactNode }) {
   return <div className="p-4 lg:p-6 shrink-0">{children}</div>;
 }
 
+export function ProjectChat(projectContext: ProjectContext) {
+  return (
+    <ChatProvider projectContext={projectContext}>
+      <div className="w-full flex flex-col">
+        <ChatMessages />
+        <ChatInputWrapper>
+          <ChatInput placeholder="Ask Gemini about this project." autoFocus />
+        </ChatInputWrapper>
+      </div>
+    </ChatProvider>
+  );
+}
+
 export const ProjectCard = {
   ChatProvider,
   ChatMessages,

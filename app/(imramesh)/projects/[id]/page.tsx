@@ -9,6 +9,7 @@ import { projects } from "@/data/portfolio/projects";
 import { contact } from "@/data/portfolio/contact";
 import VerticalDashedBorderLayout from "@/components/vertical-dashed-border-layout";
 import Title from "../../components/title";
+import { ProjectChat } from "@/components/project-card/components";
 
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -92,6 +93,13 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
           <HorizontalDashedBorder />
           <ProjectTeckStackChips stack={project.stack} />
           {/* dashed divider */}
+          <HorizontalDashedBorder />
+          <ProjectChat
+            key={project._id}
+            title={project.title}
+            excerpt={project.description?.join(" ") ?? ""}
+            github={project.links.github ?? ""}
+          />
           <HorizontalDashedBorder />
           <a className="flex items-center gap-2 p-4 hover:underline"
             href={"mailto:" + contact.email + "?subject=" + encodeURIComponent(project.title)}>
