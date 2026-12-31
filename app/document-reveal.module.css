@@ -1,0 +1,77 @@
+.overlay {
+  display: none;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  :global(body):has(.overlay) {
+    animation: lockScroll 7100ms;
+  }
+
+  .overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    /* Release the page even if the application never hydrates. */
+    animation: dismiss 0s 7100ms forwards;
+  }
+
+  .dot {
+    animation: pop 450ms cubic-bezier(.34, 1.4, .64, 1) forwards,
+      grow 550ms 500ms cubic-bezier(.65, 0, .35, 1) forwards,
+      expand 1100ms 6s cubic-bezier(.76, 0, .24, 1) forwards,
+      fade 1100ms 6s cubic-bezier(.76, 0, .24, 1) forwards;
+  }
+
+  .cutout {
+    animation: expand 1100ms 6s cubic-bezier(.76, 0, .24, 1) forwards;
+  }
+
+  .overlay[data-phase="opening"] {
+    pointer-events: none;
+  }
+
+  .overlay[data-phase="opening"] .dot,
+  .overlay[data-phase="opening"] .cutout {
+    animation: reveal 1100ms cubic-bezier(.76, 0, .24, 1) forwards;
+  }
+
+  .overlay[data-phase="opening"] .dot {
+    r: 64px;
+    animation-name: reveal, fadeOut;
+  }
+}
+
+@keyframes lockScroll {
+  from, to { overflow: hidden; }
+}
+
+@keyframes dismiss {
+  to { visibility: hidden; }
+}
+
+@keyframes reveal {
+  to { r: 72%; }
+}
+
+@keyframes fadeOut {
+  to { opacity: 0; }
+}
+
+@keyframes pop {
+  to { r: 5px; }
+}
+
+@keyframes grow {
+  from { r: 5px; }
+  to { r: 64px; }
+}
+
+/* SVG radius percentages use the viewport diagonal divided by sqrt(2). */
+@keyframes expand {
+  to { r: 72%; }
+}
+
+@keyframes fade {
+  to { opacity: 0; }
+}

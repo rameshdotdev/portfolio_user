@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 // import { GoogleAnalytics } from "@next/third-parties/google";
 
 import "./globals.css";
+import DocumentReveal from "./document-reveal";
 import { ThemeProvider } from "@/providers/theme-provider";
 import ReduxProvider from "@/providers/redux-provider";
 import { Toaster } from "@/components/ui/sonner";
@@ -255,6 +256,7 @@ export default function RootLayout({
             enableSystem
             disableTransitionOnChange
           >
+            <DocumentReveal />
             <Toaster richColors />
 
             <main>{children}</main>
